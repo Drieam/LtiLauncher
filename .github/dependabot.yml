@@ -13,6 +13,34 @@ updates:
 
   - package-ecosystem: "bundler"
     directory: '/'
+    groups:
+      rails:
+        applies-to: version-updates
+        patterns:
+          - "action*"
+          - "active*"
+          - "rails"
+          - "railties"
+        exclude-patterns:
+          - "active_*"
+      rubocop:
+        applies-to: version-updates
+        patterns:
+          - "rubocop*"
+      ruby:
+        applies-to: version-updates
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+      ruby-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
     schedule:
       interval: "daily"
     open-pull-requests-limit: 5
